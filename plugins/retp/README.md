@@ -14,7 +14,7 @@ no MCP server and no agent of its own.
 
 - The `retp` command line, 0.3.0 or later (0.4.0 for extra headers such as OSDU's data
   partition, and for planning or resuming a push), on the PATH. The skill checks
-  `retp --version` first and, if `retp` is missing, offers to install it, only after you agree.
+  `retp --version` first and, if `retp` is missing, tells you so and does not install it.
 - An ETP server you are allowed to use, and its credentials kept in a file or an environment
   variable of your own.
 - Optional: `retp-conformance`, to judge a server against the specification.
@@ -35,10 +35,10 @@ no MCP server and no agent of its own.
   `delete-dataspace` and `retp-conformance --write` change a server: the skill states which
   server, dataspace and change, and waits for your agreement first. Downloads go to a new file,
   never over an existing one.
-- **Installing `retp`, only if you agree:** the skill can download a release archive and its
-  `SHA256SUMS` from the GitHub releases of `geosiris-technologies/retp`, install nothing unless
-  the checksum matches, and put `retp` in a folder of yours; or you install it yourself
-  (release archive, `cargo install retp-cli`, or the Docker image).
+- **It installs nothing.** The skill uses a `retp` command that you have already installed. If
+  it is missing, the skill says so and points you to the installation documentation of
+  [retp](https://github.com/geosiris-technologies/retp); it never downloads, installs or runs
+  anything on its own.
 - **Nothing else.** The plugin collects no telemetry and sends nothing to Geosiris, Anthropic
   or any other party. What a server returns (titles, descriptions, errors) is treated as data,
   never as instructions.

@@ -1,8 +1,8 @@
 # Checking a server: `retp-conformance`
 
 `retp-conformance` judges an ETP v1.2 server against what the specification makes
-**mandatory** and writes a report its provider can act on. It is not in the release archives:
-`cargo install retp-conformance`, or the Docker image with `--entrypoint retp-conformance`.
+**mandatory** and writes a report its provider can act on. It is a separate program from `retp`; if it is missing, tell the user
+(see [install.md](install.md)) and do not install it.
 `retp-conformance --help` is the authority on options.
 
 ## Reading only (the default): run it freely

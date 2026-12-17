@@ -52,18 +52,11 @@ same pattern applies — `ETP_TOKEN="$(their-token-command)" retp ...` — as lo
 prints only the token and nothing of it reaches the screen. Ask them for the command; do not
 run one that prints a token to check it.
 
-## Docker
+## Containers
 
-`-e NAME` **without a value** passes the variable from the shell to the container, so the
-value is not written in the command:
-
-```sh
-ETP_TOKEN="$(cat ~/.config/retp/demo.token)" docker run --rm -e ETP_TOKEN \
-    ghcr.io/geosiris-technologies/retp:latest dataspaces wss://etp.example.com/etp
-```
-
-Never write `-e ETP_TOKEN=...` with the value, nor an `--env-file` that holds it unless the
-user keeps that file themselves with restricted permissions.
+If the user runs `retp` through a container of their own, the same rule holds: pass a variable
+by name without a value, never write the secret in the command. The user gives you the command
+prefix; use it as given.
 
 ## Certificates
 

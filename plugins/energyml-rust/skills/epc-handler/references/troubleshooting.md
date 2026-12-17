@@ -9,7 +9,7 @@ issues: <https://github.com/geosiris-technologies/energyml-rust/issues>, with
 
 | Symptom | Meaning | Do |
 |---|---|---|
-| `no support for \`application/x-hdf5\` (build with the \`hdf5\` feature)` | this binary has no HDF5 (a Linux musl archive, or a cargo build without `--features hdf5`) | install a gnu/macOS/Windows archive or the Python wheel ([install.md](install.md)); the data is not missing |
+| `no support for \`application/x-hdf5\` (build with the \`hdf5\` feature)` | this binary has no HDF5 (a Linux musl archive, or a cargo build without `--features hdf5`) | tell the user a build with HDF5 is needed ([install.md](install.md)); the data is not missing |
 | `is in none of the 0 candidate file(s) for \`X.h5\`: file not found` | the package names `X.h5` and it is not beside it | `energyml h5 FILE.epc`; ask where the file is; `--h5 PATH` for one command, or `rename --from OLD --to NEW` on a copy |
 | `energyml h5` prints `NOT FOUND` and exits 1 | same | same |
 | `check` says `0 error(s)` but geometry is empty | `check` does not look for the `.h5` | run `energyml h5`; say the arrays are missing |
@@ -42,7 +42,7 @@ issues: <https://github.com/geosiris-technologies/energyml-rust/issues>, with
 ## Where the upstream documentation and the binary disagree
 
 Found while testing 0.3.0 (release archive for Linux x86_64 gnu and musl, the PyPI wheel,
-`cargo install energyml-mcp-cli`), and checked again on 0.4.0 (release archive for Windows
+a source build of `energyml-mcp-cli`), and checked again on 0.4.0 (release archive for Windows
 x86_64, the PyPI wheel) where marked. The binary wins; this skill follows the binary.
 
 - **`enyml` alias**: the README, `docs/cli.md` and the CLI crate README say `energyml` installs
@@ -54,7 +54,7 @@ x86_64, the PyPI wheel) where marked. The binary wins; this skill follows the bi
 - **`energyml-mcp`** is not in the release archives; `docs/cli.md` presents `energyml mcp
   file.epc` without saying so.
 - **Publication TODOs** (0.3.0 docs): `docs/getting-started.md` said the Docker image was not
-  yet published and `docs/python.md` that `pip install energyml-rust` was to be verified; the
+  yet published and `docs/python.md` that the PyPI install was to be verified; the
   0.4.0 docs no longer say so. The Lutetia README still says the wheel is built from the
   repository "until it is on PyPI" (0.1.2 to 0.4.0 are there).
 - **`rename` without `--from`**: the help says the package's own declaration answers when it

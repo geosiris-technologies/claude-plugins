@@ -132,18 +132,11 @@ protects `/.well-known` with another method than the session (seen: Bearer requi
 Basic accepted for the session) fails at `well-known` and skips the rest. Try
 `retp --server NAME connect` before saying the server is unreachable.
 
-## In Docker
+## In a container
 
-Mount the catalogue read-only and name it with `RETP_CATALOG`; pass an `env:` reference with
-`-e NAME` (no value), mount a `file:` one at the same path:
-
-```sh
-docker run --rm -v "$HOME/retp-servers:/servers:ro" -e RETP_CATALOG=/servers \
-    -e MY_SERVER_TOKEN ghcr.io/geosiris-technologies/retp:latest my-server dataspaces
-```
-
-A read-only catalogue cannot record `server test`; `server add` and `--save-as` need it
-writable.
+If the user runs `retp` through a container of their own, they give you the command prefix and
+the mounts; use them as given. A read-only catalogue cannot record `server test`; `server add`
+and `--save-as` need it writable.
 
 ## An example `server.toml`
 
