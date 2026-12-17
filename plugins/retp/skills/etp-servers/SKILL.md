@@ -8,7 +8,7 @@ description: >-
   "push this EPC", "what would this push send", "resume this push", "create/delete a dataspace", "add this server to the catalogue", "test this
   server", "check this server's conformance", "serve this dataspace over MCP", gives a `wss://`
   or `ws://` URL of an ETP endpoint, an `eml:///dataspace('...')` URI, or mentions RDDMS, ADME or
-  an OSDU data partition. Also for installing `retp`. Not for reading a local EPC/HDF5 file with
+  an OSDU data partition. Not for reading a local EPC/HDF5 file with
   no server involved, for writing Rust or Python code against the retp crates (read the crate
   docs instead), or for other protocols (WITSML SOAP, plain REST APIs that are not OSDU RDDMS).
 ---
@@ -32,7 +32,7 @@ a release, and some features need a minimum version:
 | Feature | Needs |
 |---|---|
 | `probe`, `connect`, `dataspaces`, `resources`, `get`, `array`, `download`, `download-epc`, `push`, `create-dataspace`, `delete-dataspace`, `shell` | 0.2.0 |
-| `retp mcp` | 0.2.0 in the release archives and in `cargo install retp-cli --features mcp`; 0.3.0 in the Docker image |
+| `retp mcp` | 0.2.0, in a build with the `mcp` feature (see [references/mcp.md](references/mcp.md)) |
 | the server catalogue: `retp catalog init`, `retp server add/list/show/remove/test/default`, `retp NAME`, `retp @NAME`, `--server`, `--save-as`, `--yes` | 0.3.0 |
 | `subscribe` / `subscriptions` / `unsubscribe` in the shell | 0.3.0 |
 | `retp-conformance --server NAME` | 0.3.0 |
@@ -45,9 +45,9 @@ If a command is refused as unknown, compare with this table before concluding an
 suggest an upgrade. Read the error of a refused option too: 0.4.0 names its replacement
 ("--partition is gone [...] Write `--header data-partition-id=VALUE`").
 
-If `retp` is missing, see [references/install.md](references/install.md): a release archive
-checked against its `SHA256SUMS`, `cargo install retp-cli --features mcp`, or the Docker image
-`ghcr.io/geosiris-technologies/retp`. Ask before installing anything.
+If `retp` is missing, say so and point the user to the installation documentation of retp (see
+[references/install.md](references/install.md)). **Never install, download, pull or run anything
+to get it**; wait until the user says it is installed.
 
 ## 2. Credentials never leak — the rules and why
 
@@ -73,21 +73,21 @@ version control. So:
 5. **If the user pastes a secret into the chat**, do not reuse it in any command. Tell them it
    is now in the transcript, ask them to store it themselves in a file (mode `0600`) or a
    variable outside this conversation, and to rotate it if it matters.
-6. **When an `ETP_*` variable is unavoidable** (a server outside the catalogue, a Docker
-   container), it is read from its file *inside the same command* that uses it, so the value
+6. **When an `ETP_*` variable is unavoidable** (a server outside the catalogue, a container
+   the user runs), it is read from its file *inside the same command* that uses it, so the value
    is never on a command line, never printed and gone when the command ends:
    `ETP_TOKEN="$(cat ~/.config/retp/demo.token)" retp connect wss://etp.example.com/etp` (the
    command substitution passes the value to `retp`'s environment without showing it). For
-   Docker, `-e ETP_TOKEN` *without a value* passes it through. PowerShell and the other logins:
+   a container, `-e ETP_TOKEN` *without a value* passes it through. PowerShell and the other logins:
    [references/authentication.md](references/authentication.md).
 7. **Over a catalogue server the ambient `ETP_*` variables are ignored, on purpose**: a token
    set for one server must not be sent to another. Explain this when a login fails; do not
    work around it (no `--token`, no URL instead of the name). An entry that wants a variable
    names it: `--token-from env:ETP_TOKEN`.
 8. **`retp mcp` refuses secret flags.** Register it with the catalogue
-   (`claude mcp add etp-demo -- retp mcp --server my-server --dataspace demo`) or with a wrapper
-   script that reads the secret at launch; never with the secret in the configuration. See
-   [references/mcp.md](references/mcp.md).
+   (a name in the configuration, the secret behind a reference) or with a wrapper script that
+   reads the secret at launch; never with the secret in the configuration. The user sets it up
+   from the project documentation; see [references/mcp.md](references/mcp.md).
 9. **`--verbose` traces every message** sent and received: it can show headers and payloads.
    Use it only when needed, say so, and never paste verbose output wholesale; quote the few
    lines that matter.
@@ -261,12 +261,12 @@ In the shell, ETP URIs need no quotes. `help <command>` gives its options.
 
 ## References
 
-- [references/install.md](references/install.md) — installing `retp` and `retp-conformance`
-  on Linux, macOS and Windows; the checked install scripts; Docker.
+- [references/install.md](references/install.md) — what to tell the user when `retp` is
+  missing (the skill installs nothing).
 - [references/catalogue.md](references/catalogue.md) — the server catalogue: folder,
   `server add` per login method, `server show/test`, protected and default servers.
 - [references/authentication.md](references/authentication.md) — logging in without the
-  catalogue: the `ETP_*` variables read from files in POSIX shells, PowerShell and Docker.
+  catalogue: the `ETP_*` variables read from files in POSIX shells and PowerShell.
 - [references/conformance.md](references/conformance.md) — `retp-conformance`: reports,
   verdicts, what `--write` does.
 - [references/mcp.md](references/mcp.md) — `retp mcp`: serving a dataspace to Claude Code or

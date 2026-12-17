@@ -2,8 +2,8 @@
 
 When the user wants a script (a notebook, numpy arrays, a loop over objects) rather than
 command lines, the `retp` Python package wraps the same Rust client. Its page upstream is
-`docs/python.md`. It is on PyPI (`pip install retp`: 0.2.0, 0.3.0, 0.4.0); install it in a
-virtual environment of the user's, after asking.
+`docs/python.md`. It is on PyPI; if it is not installed in the environment the user works
+in, tell them (see [install.md](install.md)) and do not install it.
 
 ```python
 import os
