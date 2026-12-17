@@ -1,6 +1,6 @@
 # The `energyml.rust` Python package
 
-`pip install energyml-rust` (import `energyml.rust`) wraps the same Rust library as the command
+The `energyml-rust` Python package, once the user has installed it (import `energyml.rust`), wraps the same Rust library as the command
 line, with HDF5 inside the wheel: no `h5py`. Use it when the user wants numbers in numpy, a
 loop over objects, a closed copy of some objects, or an object built from a dictionary. Run
 scripts from a folder of your own with `python -I`, never from inside a data folder. Tested:

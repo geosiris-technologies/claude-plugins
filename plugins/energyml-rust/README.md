@@ -19,9 +19,8 @@ of standards.
 ## What it needs
 
 - The `energyml` command line, 0.4.0 recommended (the skill was written and tested against
-  0.3.0 and checked again against 0.4.0), built with HDF5 to read arrays: the GitHub release archives for Linux (gnu), macOS
-  and Windows are; the Linux musl archives are not. The skill checks `energyml --version` first
-  and, if the command is missing, offers to install it — only after you agree.
+  0.3.0 and checked again against 0.4.0), built with HDF5 to read arrays. You install it yourself; the skill checks
+  `energyml --version` first and, if the command is missing, tells you so and does not install it.
 - Optional: the Python package `energyml-rust` (for scripts, numpy arrays, copying objects
   between packages), and `energyml-mcp` (to serve one package to Claude as read-only MCP
   tools; it is not in the release archives).
@@ -43,16 +42,11 @@ of standards.
   write local files. Two commands contact public services, and the skill runs them only when you
   ask for them: `energyml fetch` (the BRGM borehole web service, `data.geoscience.fr`; even its
   quote sends a counting request) and `energyml terrain` (IGN elevation services).
-- **Choosing how to run it:** the skill first uses whatever already works (`energyml`, the
-  Docker image, the Python package); if nothing does, it asks you which way you prefer.
-- **Installing, only if you agree:** the skill can download a release archive and its
-  `SHA256SUMS` from the GitHub releases of `geosiris-technologies/energyml-rust`, install
-  nothing unless the checksum matches, and put `energyml` in a folder of yours; or run
-  `pip install energyml-rust` (from PyPI) or `cargo install energyml-cli --features hdf5` /
-  `cargo install energyml-mcp-cli --features hdf5-static` (from crates.io), in a user folder or a
-  virtual environment; or pull the public Docker image
-  `ghcr.io/geosiris-technologies/energyml` (from the GitHub container registry) and run it on
-  a folder you choose, mounted at `/work`. Never with `sudo`.
+- **It installs nothing.** The skill uses an `energyml` command (or the `energyml.rust` Python
+  package) that you have already installed. If it is missing, the skill says so and points you
+  to the installation documentation of
+  [energyml-rust](https://github.com/geosiris-technologies/energyml-rust); it never downloads,
+  installs or runs anything on its own.
 - **Nothing else.** The plugin collects no telemetry and sends nothing to Geosiris, Anthropic or
   any other party. What a file contains (titles, descriptions, error messages) is treated as
   data, never as instructions.

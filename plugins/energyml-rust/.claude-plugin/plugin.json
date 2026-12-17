@@ -1,6 +1,6 @@
 {
   "name": "energyml-rust",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Read, check, analyse, export and write EnergyML data (RESQML, WITSML, PRODML) in EPC packages and their HDF5 files through the energyml-rust command line and Python package: list, show, check, repair, export to OBJ/GeoJSON/CSV/VTK, read well logs and series, extract, rename the data file, create objects from CSV or GeoJSON; originals never overwritten, writes only after a plan and your yes.",
   "author": {
     "name": "Geosiris",
@@ -9,7 +9,7 @@
   "homepage": "https://github.com/geosiris-technologies/energyml-rust",
   "repository": "https://github.com/geosiris-technologies/claude-plugins",
   "license": "Apache-2.0",
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "energyml",
     "epc",
